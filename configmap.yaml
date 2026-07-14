@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: togglemaster
+data:
+  # URLs Internas do Kubernetes (Service Discovery)
+  AUTH_SERVICE_URL: "http://auth-service:8001"
+  FLAG_SERVICE_URL: "http://flag-service:8002"
+  TARGETING_SERVICE_URL: "http://targeting-service:8003"
+
+  # AWS Services
+  AWS_REGION: "us-east-1"
+  AWS_SQS_URL: "https://sqs.us-east-1.amazonaws.com/639063297386/togglemaster-queue"
+  AWS_DYNAMODB_TABLE: "ToggleMasterAnalytics"
+
+  # Chaves de API para comunicação e segurança (Simuladas para o Lab)
+  MASTER_KEY: "master-togglemaster-2026"
+  SERVICE_API_KEY: "tm_key_c517f83f2e313ff2868e82f0119c0f8f37ac295b1d1c74a4f30204dda300bf5c"
